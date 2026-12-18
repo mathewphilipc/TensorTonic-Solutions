@@ -45,9 +45,7 @@ def matrix_normalization(matrix: list, axis=None, norm_type: str = "l2") -> np.n
     if axis==0:
         normed_matrix = matrix_transpose(normed_matrix)
 
-    print(f"Before trying to replace Nan's, normed matrix is {normed_matrix}")
     # one-off: replace nan's with 0's
     normed_matrix = [[(0 if np.isnan(normed_matrix[i][j]) else normed_matrix[i][j]) for j in range(num_cols)] for i in range(num_rows)]
-    print(f"After trying to replace Nan's, normed matrix is {normed_matrix}")
-
+    
     return np.array(normed_matrix)
