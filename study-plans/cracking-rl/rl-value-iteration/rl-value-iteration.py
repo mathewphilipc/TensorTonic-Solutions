@@ -17,7 +17,8 @@ def value_iteration(P: list, R: list, gamma: float, tol: float = 1e-6, max_iters
             Vnew[s] = max(outcomes)
         # Compute update size in Linfty norm
         update_size = max([abs(Vnew[i] - V[i]) for i in range(num_states)])
-        # If update size isn't too small, update values and optimal policy
+        # Subtlety in requirements: if Linfty norm of update is smaller than tolerance, still
+        # run the update, but *then* stop iterating.
         V = Vnew
         if update_size < tol:
             break
