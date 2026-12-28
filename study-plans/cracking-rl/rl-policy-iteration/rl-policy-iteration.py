@@ -21,6 +21,9 @@ def policy_iteration(P: list, R: list, gamma: float, eval_tol: float = 1e-8, max
 
         # Compute optimal policy for latest state values
         expected_outcomes = (P*(R + gamma*V_optimal)).sum(axis=2)
-        pi_optimal = np.argmax(expected_outcomes, axis=1)
+        new_pi = np.argmax(expected_outcomes, axis=1)
+        if np.array_equal(new_pi, pi_optimal):
+            break
+        pi_optimal = new_pi
 
     return (V_optimal, pi_optimal)
