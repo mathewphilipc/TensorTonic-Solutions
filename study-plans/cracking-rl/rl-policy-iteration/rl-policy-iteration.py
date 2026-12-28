@@ -8,11 +8,11 @@ def policy_iteration(P: list, R: list, gamma: float, eval_tol: float = 1e-8, max
     num_actions = P.shape[1] # assume nonempty state set
     pi_optimal = np.zeros(num_states, dtype=int)
     state_list = np.arange(num_states)
+    V_optimal = np.zeros(num_states)
+    PR_sum = (P*R).sum(axis=2)
     for _ in range(max_iters):
         # Perform a full loop of policy iteration until step sizes are within tolerance
-        V_optimal = np.zeros(num_states)
         update_size = eval_tol + 1.0
-        PR_sum = (P*R).sum(axis=2)
         while (update_size >= eval_tol):
             outcomes = PR_sum + gamma*(P*V_optimal).sum(axis=2)
             V_new = outcomes[state_list, pi_optimal]
