@@ -1,0 +1,1 @@
+SELECT name, salary from employees where salary > 70000 AND department in ('Engineering', 'Marketing')
